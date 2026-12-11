@@ -3972,3 +3972,196 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 @media (max-width: 760px) {
   .hero-visual { inset: 0 !important; }
 }
+
+/* CONSTELLATION CINEMA — fine star maps stitched through the chapters */
+@keyframes constellation-drift {
+  from { background-position: 48% 44%,center,center; }
+  to { background-position: 52% 56%,center,center; }
+}
+.hero {
+  background-image: url('/constellation-map.svg'),radial-gradient(ellipse at 70% 44%,rgba(102,132,176,.12),transparent 31%),linear-gradient(115deg,#080b11 0%,#0b111a 47%,#101a27 100%) !important;
+  background-size: min(100%,1600px) auto,auto,auto;
+  background-position: center 48%,center,center;
+  background-repeat: no-repeat;
+  animation: constellation-drift 58s ease-in-out infinite alternate;
+}
+.about-section {
+  background-image: url('/constellation-map.svg'),linear-gradient(110deg,#0b1018,#101722 62%,#0b1018) !important;
+  background-size: min(100%,1450px) auto,cover; background-position: 76% 48%,center; background-repeat: no-repeat;
+}
+.projects-section {
+  background-image: url('/constellation-map.svg'),radial-gradient(ellipse at 52% 0%,#1b2738 0%,#0a0e15 52%,#080b11 100%) !important;
+  background-size: min(100%,1550px) auto,cover; background-position: 65% 42%,center; background-repeat: no-repeat;
+}
+.skills-section {
+  background-image: url('/constellation-map.svg'),linear-gradient(135deg,#0d131c,#111b28 52%,#0b1018) !important;
+  background-size: min(100%,1480px) auto,cover; background-position: 25% 48%,center; background-repeat: no-repeat;
+}
+.experience-section {
+  background-image: url('/constellation-map.svg'),linear-gradient(120deg,#0a0e15,#121b27 54%,#0a0e15) !important;
+  background-size: min(100%,1500px) auto,cover; background-position: 73% 47%,center; background-repeat: no-repeat;
+}
+.certificates-section {
+  background-image: url('/constellation-map.svg'),linear-gradient(140deg,#0c1119,#111a26 58%,#0a0f16) !important;
+  background-size: min(100%,1500px) auto,cover; background-position: 24% 45%,center; background-repeat: no-repeat;
+}
+.next-chapter {
+  background-image: url('/constellation-map.svg'),radial-gradient(ellipse at 76% 48%,#1b2c43 0%,#101722 28%,#080b11 72%) !important;
+  background-size: min(100%,1550px) auto,cover; background-position: 69% 44%,center; background-repeat: no-repeat;
+}
+.hero::before { border-color: rgba(203,220,244,.2); box-shadow: 0 0 0 34px rgba(203,220,244,.03),0 0 0 88px rgba(203,220,244,.02),0 0 0 150px rgba(203,220,244,.012); }
+.project-showcase-visual { border-color: rgba(177,197,224,.27); }
+.project-showcase::before { color: #b5c6de; }
+.skill-row { background-image: radial-gradient(circle at 92% 12%,rgba(159,190,233,.11),transparent 34%),linear-gradient(135deg,rgba(35,49,69,.8),rgba(13,19,29,.72)); }
+.experience-entry { background-image: radial-gradient(circle at 95% 10%,rgba(159,190,233,.1),transparent 30%),linear-gradient(130deg,rgba(31,44,62,.84),rgba(12,18,27,.76)); }
+@media (prefers-reduced-motion: reduce) { .hero { animation: none; } }
+
+/* PROJECT GALLERY ALIGNMENT — consistent full-width scenes */
+.projects-section {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: clamp(90px,12vh,145px) 7% clamp(110px,14vh,170px) !important;
+  overflow: hidden !important;
+}
+.projects-intro {
+  width: 100%; max-width: 1460px; height: auto !important; min-height: 0;
+  margin: 0 auto clamp(48px,7vw,88px) !important; padding: 0;
+  display: grid; grid-template-columns: minmax(0,1.2fr) minmax(240px,.8fr);
+  align-items: end; gap: 40px;
+}
+.projects-intro h2 { margin: 0; }
+.projects-intro-note { margin: 0; align-self: end; }
+.projects-showcase {
+  position: relative !important; inset: auto !important; top: auto !important;
+  display: grid !important; grid-template-columns: minmax(0,1fr); gap: clamp(24px,4vw,54px);
+  width: 100% !important; max-width: 1460px; height: auto !important; min-height: 0 !important;
+  margin: 0 auto; overflow: visible; transform: none !important; perspective: none;
+}
+.project-showcase {
+  display: grid; position: relative; flex: none !important; width: 100% !important;
+  height: auto !important; min-height: clamp(470px,62vh,670px); box-sizing: border-box;
+  grid-template-columns: minmax(0,1.08fr) minmax(310px,.92fr) !important;
+  align-items: center; gap: clamp(25px,4vw,64px) !important;
+  padding: clamp(24px,4vw,56px) !important; overflow: hidden;
+  border: 1px solid rgba(177,197,224,.2); border-radius: 3px;
+  background: linear-gradient(120deg,rgba(26,39,56,.84),rgba(10,15,23,.94)) !important;
+}
+.project-showcase::before {
+  top: 22px !important; right: 28px !important; left: auto !important;
+  padding-bottom: 11px; border-bottom: 1px solid rgba(177,197,224,.23);
+}
+.project-showcase:nth-child(2) .project-showcase-visual { grid-column: 2; grid-row: 1; }
+.project-showcase:nth-child(2) .project-showcase-details { grid-column: 1; grid-row: 1; }
+.project-showcase-visual {
+  width: 100%; height: clamp(300px,42vw,540px) !important; min-height: 0 !important;
+  align-self: center; box-sizing: border-box; margin: 0;
+}
+.project-showcase-details {
+  width: 100%; max-width: 540px; justify-self: center; align-self: center;
+  box-sizing: border-box; padding: clamp(14px,2vw,28px) !important;
+}
+.project-showcase-details h3 { margin: 22px 0 0; font-size: clamp(44px,5vw,78px) !important; line-height: .98; }
+.project-showcase-details h4 { margin-top: 16px; }
+.project-showcase-details > p { max-width: 460px; }
+.project-technologies { max-width: 470px; }
+@media (max-width: 900px) {
+  .project-showcase { min-height: 0; grid-template-columns: minmax(0,1fr) minmax(260px,.95fr) !important; padding: 28px !important; gap: 24px !important; }
+  .project-showcase-visual { height: clamp(280px,39vw,430px) !important; }
+  .project-showcase-details { padding: 8px !important; }
+}
+@media (max-width: 700px) {
+  .projects-section { padding: 88px 6% 105px !important; }
+  .projects-intro { grid-template-columns: 1fr; gap: 18px; margin-bottom: 42px !important; }
+  .projects-intro-note { align-items: flex-start; text-align: left; }
+  .projects-showcase { gap: 22px; }
+  .project-showcase {
+    grid-template-columns: minmax(0,1fr) !important; gap: 18px !important;
+    min-height: 0; padding: 19px !important;
+  }
+  .project-showcase:nth-child(2) .project-showcase-visual,
+  .project-showcase:nth-child(2) .project-showcase-details { grid-column: 1; grid-row: auto; }
+  .project-showcase-visual { height: clamp(250px,74vw,390px) !important; }
+  .project-showcase-details { max-width: none; padding: 8px 3px 12px !important; }
+  .project-showcase-details h3 { font-size: clamp(42px,11vw,64px) !important; }
+  .project-showcase::before { top: 14px !important; right: 17px !important; font-size: 8px; }
+}
+
+/* FULL PORTRAIT HERO — show the source image without cropping */
+.hero-visual { inset: 0 0 0 34% !important; width: 66% !important; }
+.photo-frame { background: linear-gradient(145deg,rgba(19,29,48,.35),rgba(8,13,26,.08)) !important; }
+.portrait {
+  object-fit: contain !important;
+  object-position: right center !important;
+  filter: saturate(1.06) contrast(1.03) brightness(1.02) !important;
+}
+.photo-frame::before {
+  background: linear-gradient(90deg,rgba(8,11,17,.08),transparent 48%),linear-gradient(0deg,rgba(8,11,17,.09),transparent 28%) !important;
+}
+.hero-copy { width: min(52%,720px) !important; }
+.photo-caption { right: 3%; width: min(350px,40vw); }
+@media (max-width: 760px) {
+  .hero {
+    display: flex !important; height: auto !important; min-height: 0 !important;
+    flex-direction: column; align-items: stretch;
+    padding: clamp(86px,12vh,112px) 7% 22px !important;
+  }
+  .hero-copy {
+    position: relative !important; inset: auto !important; order: 1;
+    width: 100% !important; max-width: none; padding: 0 0 18px !important;
+  }
+  .hero-copy::before { top: -36px; }
+  .hero-copy::after { position: relative; inset: auto; display: block; margin-top: 32px; }
+  .hero-visual {
+    position: relative !important; inset: auto !important; order: 2;
+    width: 100% !important; height: clamp(420px,125vw,560px) !important;
+    min-height: 0; margin-top: 12px; overflow: hidden;
+  }
+  .photo-frame { inset: 0 !important; width: 100%; height: 100% !important; }
+  .portrait { object-position: center center !important; }
+  .hero-visual::after { background: linear-gradient(0deg,rgba(8,11,17,.12),transparent 20%,transparent 78%,rgba(8,11,17,.08)) !important; }
+  .photo-caption { right: 5%; bottom: 18px; width: 90%; }
+}
+
+/* A cooler jewel palette: midnight, periwinkle and glacial cyan */
+:root {
+  --paper: #080c18;
+  --paper-light: #10172a;
+  --paper-yellow: #1b2340;
+  --paper-deep: #0d1424;
+  --ink: #f3f5ff;
+  --muted: #a9b6cf;
+  --rose: #a995ff;
+  --taupe: #a8b6d7;
+  --sage: #73d8ed;
+  --line: #313d5a;
+}
+body, .portfolio { background-color: #080c18 !important; color: #f3f5ff; }
+.hero {
+  background-image: url('/constellation-map.svg'),radial-gradient(ellipse at 72% 35%,rgba(113,128,226,.18),transparent 34%),linear-gradient(118deg,#080c18 0%,#0c1424 48%,#121b34 100%) !important;
+}
+.about-section { background-color: #0d1424 !important; }
+.projects-section {
+  background-image: url('/constellation-map.svg'),radial-gradient(ellipse at 55% 8%,#20294b 0%,#0d1424 54%,#080c18 100%) !important;
+}
+.skills-section { background-color: #0b1221 !important; }
+.experience-section {
+  background-image: url('/constellation-map.svg'),linear-gradient(120deg,#090f1d,#141d35 54%,#090f1d) !important;
+}
+.certificates-section { background-color: #0b1120 !important; }
+.next-chapter {
+  background-image: url('/constellation-map.svg'),radial-gradient(ellipse at 76% 48%,#26345a 0%,#111a30 32%,#080c18 75%) !important;
+}
+.film-progress { background: linear-gradient(90deg,#73d8ed 0%,#a995ff 55%,#73d8ed 100%); box-shadow: 0 0 18px rgba(115,216,237,.45); }
+.hero-shutter-beam { background: linear-gradient(90deg,transparent,rgba(213,235,255,.95),rgba(169,149,255,.8),transparent); box-shadow: 0 0 28px rgba(115,216,237,.5); }
+.primary-link { background: linear-gradient(115deg,#7768dc,#536fe0) !important; box-shadow: 0 16px 52px rgba(91,105,223,.24); }
+.primary-link:hover { background: linear-gradient(115deg,#8a7df0,#6485f1) !important; }
+.eyebrow, .rose-dot, .about-heading h2 em, .projects-intro h2 em, .experience-heading h2 em, .skills-intro h2 em { color: #a995ff !important; }
+.hero-copy .eyebrow, .vertical-note, .photo-note { color: #73d8ed !important; }
+.project-category::before { background: #73d8ed; }
+.project-showcase::before { color: #aebce0; }
+.skill-row::before, .experience-entry-content h4 { color: #73d8ed; }
+.experience-entry::before { border-color: #73d8ed; box-shadow: 0 0 18px rgba(115,216,237,.35); }
+.journey-note { border-color: rgba(169,149,255,.32); }
+@media (max-width: 760px) {
+  .hero-copy { width: 100% !important; }
+}
