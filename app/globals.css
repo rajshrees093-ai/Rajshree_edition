@@ -4165,3 +4165,67 @@ body, .portfolio { background-color: #080c18 !important; color: #f3f5ff; }
 @media (max-width: 760px) {
   .hero-copy { width: 100% !important; }
 }
+
+/* HERO FEATURE SHOT — portrait framed at its native vertical ratio */
+.hero {
+  isolation: isolate;
+  background-image: url('/constellation-map.svg'),radial-gradient(ellipse at 78% 42%,rgba(94,123,194,.24),transparent 32%),linear-gradient(110deg,#070b16 0%,#0b1120 47%,#141d35 100%) !important;
+}
+.hero-visual {
+  overflow: visible !important;
+  background: radial-gradient(ellipse at 72% 54%,rgba(106,133,208,.15),transparent 55%);
+}
+.hero-visual::before {
+  content: ""; position: absolute; z-index: 0; inset: 5% 0 3% 18%; pointer-events: none;
+  background: radial-gradient(ellipse at 71% 48%,rgba(127,160,232,.2),rgba(55,78,130,.08) 36%,transparent 68%);
+  filter: blur(22px);
+}
+.photo-frame {
+  inset: 3% 6% 3% auto !important;
+  width: auto !important; height: 94% !important; aspect-ratio: 9 / 14;
+  overflow: hidden; border: 1px solid rgba(196,217,248,.25);
+  background: #111a2c !important;
+  box-shadow: 0 30px 95px rgba(0,0,0,.45),0 0 70px rgba(104,134,214,.12);
+}
+.portrait {
+  object-fit: contain !important; object-position: center center !important;
+  filter: saturate(.91) contrast(1.07) brightness(.96) !important;
+}
+.photo-frame::before {
+  z-index: 2;
+  background: linear-gradient(135deg,rgba(107,147,211,.1),transparent 40%),linear-gradient(0deg,rgba(5,10,22,.38),transparent 32%,rgba(82,116,181,.06)) !important;
+}
+.photo-frame::after {
+  inset: 9px !important;
+  border: 1px solid rgba(219,231,250,.14);
+  background: linear-gradient(112deg,transparent 27%,rgba(228,238,255,.2) 46%,transparent 58%);
+}
+.photo-caption {
+  right: 6% !important; bottom: 5% !important; left: 6% !important;
+  width: auto !important; padding-top: 13px;
+  display: flex; justify-content: space-between; gap: 14px;
+  border-color: rgba(218,230,249,.5);
+}
+.photo-caption span:first-child { color: #f1f5ff; letter-spacing: .2em; }
+.photo-caption span:last-child { color: #c0cce1; text-align: right; }
+.hero-copy { width: min(53%,740px) !important; }
+.hero-copy .eyebrow { color: #91ddf2 !important; letter-spacing: .24em; }
+.hero-title-letter { text-shadow: 0 0 42px rgba(153,171,255,.16),0 14px 70px rgba(0,0,0,.5); }
+.hero-subtitle { color: #f3f5ff; }
+.hero-subtitle span { color: #bfcaff !important; }
+.hero-description { color: #bac6dc !important; }
+.hero-copy::before { color: #91ddf2; }
+.hero-copy::after { color: #a5b1c9; }
+@media (max-width: 760px) {
+  .hero { overflow: hidden !important; }
+  .hero-visual {
+    overflow: hidden !important; height: clamp(430px,132vw,580px) !important;
+    background: radial-gradient(ellipse at 50% 42%,rgba(106,133,208,.18),transparent 64%);
+  }
+  .hero-visual::before { inset: 0; }
+  .photo-frame {
+    inset: 0 !important; width: 100% !important; height: 100% !important;
+    aspect-ratio: auto; border: 0; box-shadow: none;
+  }
+  .photo-caption { right: 4% !important; bottom: 4% !important; left: 4% !important; }
+}

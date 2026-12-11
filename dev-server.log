@@ -43,3 +43,4 @@
 ✓ Compiled in 182ms
  GET / 200 in 269ms (next.js: 4ms, application-code: 264ms)
  GET / 200 in 327ms (next.js: 6ms, application-code: 321ms)
+✓ Compiled in 310ms
