@@ -4229,3 +4229,36 @@ body, .portfolio { background-color: #080c18 !important; color: #f3f5ff; }
   }
   .photo-caption { right: 4% !important; bottom: 4% !important; left: 4% !important; }
 }
+
+/* HERO OVERLAP FIX — one eyebrow, fitted title, right-anchored portrait */
+.hero-copy::before { content: none !important; display: none !important; }
+.hero-visual {
+  inset: 0 !important; width: 100% !important; height: 100% !important;
+  overflow: hidden !important; pointer-events: none;
+}
+.photo-frame {
+  position: absolute !important; inset: 3% 5% 3% auto !important;
+  width: auto !important; height: 94% !important; aspect-ratio: 9 / 14;
+}
+.hero-copy { left: 7% !important; width: min(49%,680px) !important; }
+.hero-title {
+  width: 100%; max-width: 100%; font-size: clamp(68px,10.5vw,150px) !important;
+  letter-spacing: -.09em; line-height: .86; white-space: nowrap;
+}
+.hero-subtitle { max-width: 540px; font-size: clamp(19px,2.05vw,30px); }
+.hero-visual::after {
+  background: linear-gradient(90deg,#070b16 0%,rgba(7,11,22,.94) 24%,rgba(7,11,22,.45) 52%,rgba(7,11,22,.08) 78%,transparent 100%),linear-gradient(0deg,rgba(7,11,22,.42),transparent 24%,transparent 80%,rgba(7,11,22,.18)) !important;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero-copy { left: 7% !important; width: 53% !important; }
+  .hero-title { font-size: clamp(64px,9vw,98px) !important; }
+  .hero-subtitle { font-size: clamp(19px,2.2vw,24px); }
+  .hero-description { max-width: 340px; font-size: 14px; }
+  .photo-frame { right: 3% !important; height: 88% !important; top: 6% !important; bottom: 6% !important; }
+}
+@media (max-width: 760px) {
+  .hero-copy { left: auto !important; width: 100% !important; }
+  .hero-title { font-size: clamp(58px,15vw,84px) !important; }
+  .hero-visual { width: 100% !important; }
+  .photo-frame { inset: 0 !important; width: 100% !important; height: 100% !important; aspect-ratio: auto; }
+}
