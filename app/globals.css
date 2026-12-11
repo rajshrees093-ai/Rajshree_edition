@@ -3792,3 +3792,183 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .photo-frame::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(90deg,rgba(8,11,17,.28),transparent 54%),linear-gradient(0deg,rgba(8,11,17,.25),transparent 35%); }
 .photo-frame::after { z-index: 3; }
 .photo-caption { position: absolute; z-index: 4; }
+/* PLACEMENT REVIEW POLISH — vivid portrait, editorial reading, connected scenes */
+.portrait {
+  filter: saturate(1.08) contrast(1.04) brightness(.98) !important;
+  object-position: center 34%;
+}
+.photo-frame::before {
+  background: linear-gradient(90deg,rgba(8,11,17,.18),transparent 48%),linear-gradient(0deg,rgba(8,11,17,.22),transparent 32%) !important;
+}
+.hero-visual::after {
+  background: linear-gradient(90deg,#080b11 0%,rgba(8,11,17,.74) 12%,rgba(8,11,17,.16) 46%,transparent 100%),linear-gradient(0deg,rgba(8,11,17,.62),transparent 23%,transparent 77%,rgba(8,11,17,.2)) !important;
+}
+/* Let each chapter emerge through a soft, continuous cut. */
+.about-section, .projects-section, .experience-section, .skills-section, .certificates-section, .next-chapter {
+  border-top: 1px solid rgba(185,202,225,.16);
+  scroll-margin-top: 76px;
+}
+.about-section::before, .experience-section::before, .skills-section::before, .certificates-section::before {
+  content: ""; position: absolute; top: -1px; left: 8%; right: 8%; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg,transparent,rgba(226,83,97,.65),rgba(181,201,227,.38),transparent);
+}
+.about-content > p {
+  max-width: 650px; margin-bottom: 25px; color: #d1d9e5 !important;
+  font-size: clamp(16px,1.22vw,19px); line-height: 1.95; letter-spacing: .005em;
+}
+.about-content > p:first-child {
+  color: #f0f3f8 !important; font-size: clamp(20px,1.65vw,25px); line-height: 1.75;
+}
+.about-heading blockquote {
+  border-left: 1px solid #e25361; padding-left: 20px; color: #e5ebf4;
+  font-size: clamp(17px,1.45vw,21px); line-height: 1.75;
+}
+.project-showcase-details h4 {
+  max-width: 420px; margin-top: 13px; color: #e2e8f0 !important;
+  font-size: clamp(17px,1.55vw,23px); line-height: 1.55;
+}
+.project-showcase-details > p {
+  max-width: 470px; margin-top: 18px; color: #c8d2e0 !important;
+  font-size: clamp(15px,1.12vw,17px); line-height: 1.95; letter-spacing: .005em;
+}
+.project-technologies span { font-size: 10px; letter-spacing: .08em; }
+.experience-card p, .skills-intro > p, .certificates-section .certificate-copy p {
+  color: #c1ccda !important; font-size: 15px; line-height: 1.85;
+}
+.journey-note p { color: #c1ccda !important; line-height: 1.8; }
+/* Quiet, tactile movement keeps the writing in focus. */
+.journey-note, .experience-entry, .certificate-card, .skill-item, .project-showcase-visual {
+  transition: transform .7s cubic-bezier(.22,1,.36,1), border-color .5s ease, box-shadow .7s ease;
+}
+.journey-note:hover, .experience-entry:hover, .certificate-card:hover, .skill-item:hover {
+  transform: translateY(-5px);
+}
+.project-showcase-visual:hover { box-shadow: 0 38px 100px rgba(0,0,0,.56), 0 0 0 1px rgba(226,83,97,.22); }
+@media (max-width: 760px) {
+  .hero-visual::after { background: linear-gradient(90deg,rgba(8,11,17,.68),rgba(8,11,17,.14)),linear-gradient(0deg,#080b11 0%,transparent 44%,rgba(8,11,17,.24)) !important; }
+  .about-content > p:first-child { font-size: 19px; }
+  .about-content > p { font-size: 16px; line-height: 1.85; }
+}
+
+/* DISTINCT EDITORIAL LAYOUTS — hero poster, project gallery, skill atlas, timeline */
+.hero {
+  background:
+    radial-gradient(ellipse at 70% 44%,rgba(102,132,176,.12),transparent 31%),
+    linear-gradient(115deg,#080b11 0%,#0b111a 47%,#101a27 100%) !important;
+}
+.hero::before {
+  width: min(58vw,820px); height: min(58vw,820px); right: -6vw; top: 50%; left: auto;
+  border: 1px solid rgba(203,217,237,.16); border-radius: 50%; transform: translateY(-50%);
+  box-shadow: 0 0 0 32px rgba(203,217,237,.025),0 0 0 88px rgba(203,217,237,.018),0 0 0 150px rgba(203,217,237,.012);
+}
+.hero-visual { inset: 0 0 0 34%; width: 66%; }
+.portrait { object-position: center 30%; }
+.hero-visual::after {
+  background: linear-gradient(90deg,#080b11 0%,rgba(8,11,17,.86) 14%,rgba(8,11,17,.25) 47%,rgba(8,11,17,.02) 100%),linear-gradient(0deg,#080b11 0%,transparent 22%,transparent 78%,rgba(8,11,17,.24)) !important;
+}
+.hero-copy { left: 8%; width: min(61%,790px); }
+.hero-copy .eyebrow { letter-spacing: .24em; }
+.hero h1, .hero-title { font-size: clamp(94px,14.2vw,220px); letter-spacing: -.095em; line-height: .76; }
+.hero-subtitle { max-width: 600px; margin-top: 42px; font-size: clamp(22px,2.3vw,35px); line-height: 1.3; }
+.hero-description { margin-top: 12px; max-width: 400px; font-size: 15px; line-height: 1.9; }
+.hero-actions { display: flex; align-items: center; gap: 26px; }
+.primary-link { min-height: 54px; padding: 0 23px; display: inline-flex; align-items: center; gap: 26px; border: 1px solid rgba(255,255,255,.17); border-radius: 2px; box-shadow: 0 15px 50px rgba(217,74,90,.2); transition: transform .35s ease,box-shadow .35s ease; }
+.primary-link:hover { transform: translateY(-3px); box-shadow: 0 20px 55px rgba(217,74,90,.32); }
+.hero-copy::before { content: "01  /  PORTFOLIO"; position: absolute; top: 15%; left: 0; color: #95a4b8; font: 9px/1 Arial,sans-serif; letter-spacing: .22em; }
+.hero-copy::after { bottom: 5.5%; }
+/* Work becomes a gallery of full-bleed scenes, with a clear reading column. */
+.projects-section { padding-inline: 7%; }
+.projects-intro { height: 260px; }
+.projects-intro .eyebrow { letter-spacing: .2em; }
+.projects-showcase { top: 100px; height: calc(100svh - 130px); }
+.project-showcase { grid-template-columns: minmax(0,1.15fr) minmax(330px,.85fr); gap: clamp(30px,5vw,82px); }
+.project-showcase-visual { height: min(68vh,610px); padding: clamp(16px,2vw,30px); border: 1px solid rgba(177,197,224,.18); background: linear-gradient(145deg,#293b53,#111b29 72%) !important; box-shadow: 0 40px 110px rgba(0,0,0,.48); }
+.project-showcase-details { padding-inline: clamp(16px,2.7vw,44px); }
+.project-showcase-details h3 { margin-top: 28px; font-size: clamp(58px,6.4vw,102px); }
+.project-showcase-details h4 { max-width: 390px; font-family: Georgia,serif; font-weight: 400; font-style: italic; }
+.project-showcase-details > p { max-width: 420px; }
+.project-category { font-size: 9px; letter-spacing: .19em; }
+/* Skill groups become an editorial index of capabilities. */
+.skills-section { padding: 16vh 9%; }
+.skills-intro { max-width: 1380px; margin-bottom: 72px; grid-template-columns: 1.2fr .65fr; gap: 8%; }
+.skills-intro h2 { font-size: clamp(65px,8.5vw,124px); line-height: .91; }
+.skills-intro > p { max-width: 390px; padding: 0 0 10px 24px; border-left: 1px solid rgba(226,83,97,.7); font-size: 16px; }
+.skills-list { max-width: 1380px; margin: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; counter-reset: skill-field; }
+.skill-row { min-height: 218px; position: relative; padding: 29px 30px 31px; border: 1px solid rgba(174,194,221,.19); border-radius: 3px; background: linear-gradient(135deg,rgba(35,49,69,.72),rgba(13,19,29,.65)); counter-increment: skill-field; transition: transform .5s cubic-bezier(.22,1,.36,1),border-color .4s ease,background .4s ease; }
+.skill-row::before { content: "FIELD / 0" counter(skill-field); display: block; margin-bottom: 26px; color: #e47782; font: 9px/1 Arial,sans-serif; letter-spacing: .18em; }
+.skill-row:hover { transform: translateY(-5px); border-color: rgba(226,83,97,.45); background: linear-gradient(135deg,rgba(43,58,80,.85),rgba(16,23,34,.8)); }
+.skill-row-heading { display: block; margin-bottom: 19px; }
+.skill-category { display: block; margin-bottom: 7px; color: #f0f3f7; font-size: 20px; letter-spacing: -.02em; }
+.skill-description { color: #aebbd0; font-size: 13px; line-height: 1.65; }
+.skill-items { gap: 7px; }
+.skill-item { padding: 9px 12px; border-radius: 2px; background: rgba(197,213,236,.055); border: 1px solid rgba(178,199,227,.16); color: #d6dfeb; font-size: 11px; letter-spacing: .025em; }
+/* Journey follows one visual timeline instead of a flat list. */
+.experience-section { display: grid; grid-template-columns: minmax(260px,.78fr) minmax(0,1.22fr); align-items: start; gap: clamp(50px,9vw,145px); padding: 17vh 9%; }
+.experience-heading { top: 15vh; max-width: 520px; }
+.experience-heading h2 { font-size: clamp(58px,6.4vw,92px); line-height: .97; }
+.experience-intro { max-width: 330px; margin-top: 26px; font-size: 16px; line-height: 1.8; }
+.experience-list { position: relative; padding-left: 31px; }
+.experience-list::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 5px; width: 1px; background: linear-gradient(#e25361,rgba(174,194,221,.18)); }
+.experience-entry { position: relative; display: grid; grid-template-columns: 125px minmax(0,1fr); gap: 26px; margin: 0 0 18px; padding: 27px 26px; border: 1px solid rgba(174,194,221,.16); border-radius: 3px; background: linear-gradient(130deg,rgba(31,44,62,.78),rgba(12,18,27,.7)); }
+.experience-entry::before { content: ""; position: absolute; top: 33px; left: -33px; width: 9px; height: 9px; border: 1px solid #f07882; border-radius: 50%; background: #111925; box-shadow: 0 0 18px rgba(226,83,97,.4); }
+.experience-entry-kind { padding-top: 8px; font: 8px/1.6 Arial,sans-serif; letter-spacing: .13em; }
+.experience-entry-mark { display: none; }
+.experience-entry-title-row h3 { font-size: clamp(26px,3vw,42px); line-height: 1.1; }
+.experience-entry-content h4 { margin-top: 7px; color: #e47a84; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.experience-entry-content p { margin-top: 14px; max-width: 500px; color: #bec9d8; font-size: 14px; line-height: 1.8; }
+.journey-note { position: relative; overflow: hidden; padding: 27px; border-radius: 3px; }
+.journey-note::after { position: absolute; right: 18px; bottom: -26px; color: rgba(214,226,243,.055); font: 130px/.9 Georgia,serif; letter-spacing: -.1em; }
+.patna-note::after { content: "01"; }
+.college-note::after { content: "02"; }
+@media (max-width: 900px) {
+  .experience-section { grid-template-columns: 1fr; gap: 50px; }
+  .experience-heading { position: relative; top: auto; }
+  .experience-list { max-width: 800px; width: 100%; }
+  .projects-intro { height: auto; min-height: 245px; }
+}
+@media (max-width: 760px) {
+  .hero-copy { width: 88%; }
+  .hero-copy::before { top: 10%; }
+  .hero h1, .hero-title { font-size: clamp(76px,16vw,128px); }
+  .hero-actions { align-items: flex-start; flex-direction: column; gap: 17px; }
+  .projects-section { padding-inline: 7%; }
+  .project-showcase { grid-template-columns: minmax(0,1fr); }
+  .skills-intro { grid-template-columns: 1fr; gap: 25px; }
+  .skills-list { grid-template-columns: 1fr; gap: 12px; }
+  .skill-row { min-height: 0; }
+  .experience-section { padding: 100px 7%; }
+  .experience-entry { grid-template-columns: 1fr; gap: 10px; padding: 22px; }
+  .experience-entry::before { left: -33px; }
+}
+
+/* Prevent the parallax portrait from escaping the hero into About. */
+.hero {
+  position: relative !important;
+  isolation: isolate;
+  overflow: clip !important;
+  contain: paint;
+}
+.hero-visual {
+  position: absolute !important;
+  inset: 0 0 0 34% !important;
+  height: 100% !important;
+  overflow: hidden;
+  pointer-events: none;
+}
+.photo-frame {
+  position: absolute !important;
+  inset: 0 !important;
+  height: 100% !important;
+  max-height: 100%;
+  overflow: hidden;
+}
+.about-section {
+  position: relative !important;
+  z-index: 2 !important;
+  isolation: isolate;
+  margin-top: 0 !important;
+  clear: both;
+}
+@media (max-width: 760px) {
+  .hero-visual { inset: 0 !important; }
+}
