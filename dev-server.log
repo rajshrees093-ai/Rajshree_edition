@@ -1,0 +1,30 @@
+
+> portfolio@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3000
+
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 952ms
+✓ Running next.config.ts took 91ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  ✓ agentFeedback
+
+○ Compiling / ...
+ GET / 200 in 826ms (next.js: 11ms, application-code: 815ms)
+ GET / 200 in 1467ms (next.js: 581ms, application-code: 886ms)
+ GET / 200 in 583ms (next.js: 3ms, application-code: 580ms)
+ GET / 200 in 144ms (next.js: 2ms, application-code: 141ms)
+ GET / 200 in 150ms (next.js: 3ms, application-code: 147ms)
+✓ Compiled in 547ms
+ GET / 200 in 302ms (next.js: 54ms, application-code: 247ms)
+✓ Compiled in 149ms
+✓ Compiled in 156ms
+ GET / 200 in 73ms (next.js: 13ms, application-code: 59ms)
+ GET / 200 in 91ms (next.js: 10ms, application-code: 81ms)
+ GET / 200 in 92ms (next.js: 16ms, application-code: 76ms)
+✓ Compiled in 51ms
+ GET / 200 in 134ms (next.js: 4ms, application-code: 130ms)
+✓ Compiled in 123ms

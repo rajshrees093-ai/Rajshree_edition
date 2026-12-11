@@ -2,7 +2,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 const projects = [
   {
@@ -106,13 +107,17 @@ const experiences = [
 const reveal = {
   hidden: {
     opacity: 0,
-    y: 55,
+    y: 82,
+    filter: "blur(10px)",
+    clipPath: "inset(0 0 18% 0)",
   },
   visible: {
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
+    clipPath: "inset(0 0 0% 0)",
     transition: {
-      duration: 0.8,
+      duration: 0.95,
       ease: [0.22, 1, 0.36, 1] as const,
     },
   },
@@ -122,12 +127,12 @@ const stagger = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.14,
+      staggerChildren: 0.11,
     },
   },
 };
 
-function ProjectVisual({ type }: { type: string }) {
+function ProjectVisual({ type, reduceMotion }: { type: string; reduceMotion: boolean }) {
   if (type === "sentinel") {
     return (
       <div className="project-visual sentinel-visual">
@@ -187,8 +192,8 @@ function ProjectVisual({ type }: { type: string }) {
                         whileInView={{ height: `${height}%` }}
                         viewport={{ once: true, amount: 0.4 }}
                         transition={{
-                          duration: 0.8,
-                          delay: index * 0.06,
+                          duration: reduceMotion ? 0 : 0.9,
+                          delay: reduceMotion ? 0 : index * 0.07,
                           ease: "easeOut",
                         }}
                       />
@@ -199,10 +204,10 @@ function ProjectVisual({ type }: { type: string }) {
 
               <motion.div
                 className="sentinel-alert"
-                initial={{ opacity: 0, x: 15 }}
+                initial={reduceMotion ? false : { opacity: 0, x: 15 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.8, duration: 0.6 }}
+                transition={{ delay: reduceMotion ? 0 : 0.8, duration: reduceMotion ? 0 : 0.6 }}
               >
                 <span className="alert-dot" />
                 <span>Unusual activity detected</span>
@@ -249,12 +254,12 @@ function ProjectVisual({ type }: { type: string }) {
                 <motion.div
                   className="focus-task"
                   key={task}
-                  initial={{ opacity: 0, x: 18 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={reduceMotion ? false : { opacity: 0, x: 30, filter: "blur(5px)" }}
+                  whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
                   viewport={{ once: true }}
                   transition={{
-                    duration: 0.5,
-                    delay: 0.3 + index * 0.15,
+                    duration: reduceMotion ? 0 : 0.65,
+                    delay: reduceMotion ? 0 : 0.25 + index * 0.16,
                   }}
                 >
                   <i
@@ -270,9 +275,9 @@ function ProjectVisual({ type }: { type: string }) {
 
         <motion.div
           className="focus-sticky-note"
-          animate={{ rotate: [5, 3, 5], y: [0, -5, 0] }}
+          animate={reduceMotion ? undefined : { rotate: [5, 3, 5], y: [0, -7, 0] }}
           transition={{
-            duration: 6,
+            duration: reduceMotion ? 0 : 6,
             repeat: Infinity,
             ease: "easeInOut",
           }}
@@ -301,9 +306,9 @@ function ProjectVisual({ type }: { type: string }) {
         <div className="story-artwork">
           <motion.div
             className="story-sun"
-            animate={{ y: [0, -7, 0], scale: [1, 1.04, 1] }}
+            animate={reduceMotion ? undefined : { y: [0, -12, 0], scale: [1, 1.06, 1] }}
             transition={{
-              duration: 5,
+              duration: reduceMotion ? 0 : 5,
               repeat: Infinity,
               ease: "easeInOut",
             }}
@@ -311,8 +316,8 @@ function ProjectVisual({ type }: { type: string }) {
 
           <motion.div
             className="story-mountain mountain-back"
-            animate={{ y: [0, -3, 0] }}
-            transition={{ duration: 7, repeat: Infinity }}
+            animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
+            transition={{ duration: reduceMotion ? 0 : 7, repeat: Infinity }}
           />
 
           <div className="story-mountain mountain-front" />
@@ -331,6 +336,27 @@ function ProjectVisual({ type }: { type: string }) {
 
 export default function Home() {
   const shouldReduceMotion = useReducedMotion();
+  const { scrollY, scrollYProgress } = useScroll();
+  const pageProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 30, restDelta: 0.001 });
+  const portraitY = useTransform(scrollY, [0, 850], shouldReduceMotion ? [0, 0] : [0, 115]);
+  const projectsRef = useRef<HTMLElement | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 760px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  const { scrollYProgress: projectsProgress } = useScroll({
+    target: projectsRef,
+    offset: ["start start", "end end"],
+  });
+  const projectTrackX = useTransform(
+    projectsProgress,
+    [0.08, 0.92],
+    isMobile || shouldReduceMotion ? ["0%", "0%"] : ["0%", "-66.666%"],
+  );
 
   const revealProps = shouldReduceMotion
     ? {}
@@ -343,6 +369,7 @@ export default function Home() {
 
   return (
     <main className="portfolio">
+      <motion.div className="film-progress" style={{ scaleX: pageProgress }} aria-hidden="true" />
       {/* NAVIGATION */}
 
       <header className="navigation">
@@ -367,6 +394,9 @@ export default function Home() {
       {/* HERO */}
 
       <section className="hero" id="home">
+        <motion.div className="hero-curtain hero-curtain-top" aria-hidden="true" initial={shouldReduceMotion ? { y: "-102%" } : { y: "0%" }} animate={{ y: "-102%" }} transition={{ duration: shouldReduceMotion ? 0 : 1.05, delay: shouldReduceMotion ? 0 : 0.12, ease: [0.76, 0, 0.24, 1] }} />
+        <motion.div className="hero-curtain hero-curtain-bottom" aria-hidden="true" initial={shouldReduceMotion ? { y: "102%" } : { y: "0%" }} animate={{ y: "102%" }} transition={{ duration: shouldReduceMotion ? 0 : 1.05, delay: shouldReduceMotion ? 0 : 0.12, ease: [0.76, 0, 0.24, 1] }} />
+        <motion.div className="hero-shutter-beam" aria-hidden="true" initial={shouldReduceMotion ? false : { scaleX: 0, opacity: 0 }} animate={shouldReduceMotion ? { scaleX: 0, opacity: 0 } : { scaleX: [0, 1, 0], opacity: [0, 0.9, 0] }} transition={{ duration: 1.15, delay: 0.18, times: [0, 0.42, 1], ease: [0.76, 0, 0.24, 1] }} />
         <motion.div
           className="hero-copy"
           initial={shouldReduceMotion ? false : { opacity: 0, x: -45 }}
@@ -378,8 +408,13 @@ export default function Home() {
             A little introduction
           </div>
 
-          <h1>
-            Rajshree<span className="rose-dot">.</span>
+          <h1 className="hero-title" aria-label="Rajshree">
+            {"Rajshree".split("").map((letter, index) => (
+              <motion.span aria-hidden="true" className="hero-title-letter" key={`${letter}-${index}`} initial={shouldReduceMotion ? false : { opacity: 0, y: 70, rotateX: -65, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }} transition={{ duration: shouldReduceMotion ? 0 : 0.78, delay: shouldReduceMotion ? 0 : 0.5 + index * 0.045, ease: [0.22, 1, 0.36, 1] }}>
+                {letter}
+              </motion.span>
+            ))}
+            <motion.span aria-hidden="true" className="rose-dot hero-title-dot" initial={shouldReduceMotion ? false : { opacity: 0, y: 28, scale: 0.4 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 0.6, delay: shouldReduceMotion ? 0 : 0.92, ease: [0.22, 1, 0.36, 1] }}>.</motion.span>
           </h1>
 
           <p className="hero-subtitle">
@@ -406,9 +441,9 @@ export default function Home() {
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{ duration: 1.1, delay: 0.2 }}
         >
-          <div className="photo-backdrop" />
+          <motion.div className="photo-backdrop" aria-hidden="true" animate={shouldReduceMotion ? undefined : { rotate: [7, 5.5, 7], y: [0, -9, 0] }} transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }} />
 
-          <div className="photo-frame">
+          <motion.div className="photo-frame" style={{ y: portraitY }} initial={shouldReduceMotion ? false : { opacity: 0, clipPath: "inset(12% 18% 12% 18%)", rotateY: 12, scale: 1.06 }} animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", rotateY: 0, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 1.25, delay: shouldReduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }} whileHover={shouldReduceMotion ? undefined : { rotate: 0, scale: 1.025, y: -6 }}>
             <Image
               src="/rajshree-portrait.jpg"
               alt="Rajshree"
@@ -422,7 +457,7 @@ export default function Home() {
               <span>RAJSHREE</span>
               <span>Computer Science & Engineering</span>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       </section>
 
@@ -511,7 +546,7 @@ export default function Home() {
 
       {/* PROJECT SHOWCASE */}
 
-      <section className="projects-section" id="work">
+      <section className="projects-section" id="work" ref={projectsRef}>
         <motion.div className="projects-intro" {...revealProps}>
           <div>
             <div className="eyebrow">
@@ -527,33 +562,22 @@ export default function Home() {
           </div>
 
           <p className="projects-intro-note handwritten">
-            Each project has a story of its own.
+            <span>Each project has a story of its own.</span>
+            <span className="project-scroll-cue">SCROLL TO EXPLORE <b>01 — 03</b><i aria-hidden="true">↘</i></span>
           </p>
         </motion.div>
 
-        <div className="projects-showcase">
+        <motion.div className="projects-showcase" style={{ x: projectTrackX }}>
           {projects.map((project, index) => (
             <motion.article
               className={`project-showcase project-showcase-${index + 1}`}
               key={project.title}
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : {
-                      opacity: 0,
-                      y: 90,
-                      rotateX: 5,
-                    }
-              }
-              whileInView={{
-                opacity: 1,
-                y: 0,
-                rotateX: 0,
-              }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 115, rotateX: 8, scale: 0.96, filter: "blur(8px)" }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: "blur(0px)" }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
-                duration: 0.9,
-                delay: 0.08,
+                duration: shouldReduceMotion ? 0 : 1.05,
+                delay: shouldReduceMotion ? 0 : index * 0.12,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
@@ -580,7 +604,7 @@ export default function Home() {
                   }
                   transition={{ duration: 0.6, ease: "easeOut" }}
                 >
-                  <ProjectVisual type={project.visual} />
+                  <ProjectVisual type={project.visual} reduceMotion={shouldReduceMotion} />
                 </motion.div>
               </motion.div>
 
@@ -620,7 +644,7 @@ export default function Home() {
               </motion.div>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
       </section>
 
 
