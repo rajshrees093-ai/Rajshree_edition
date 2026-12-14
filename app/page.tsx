@@ -129,7 +129,7 @@ const certificates: CertificateItem[] = [
   { group: "learning", type: "TCS iON · GENERATIVE AI", title: "AI for All · Certificate 52965", original: "/certificates/originals/rajshree-rajshree-52965.pdf", preview: "/certificates/previews/rajshree-rajshree-52965.jpg" },
   { group: "learning", type: "TCS iON · GENERATIVE AI", title: "AI for All · Certificate 53049", original: "/certificates/originals/rajshree-rajshree-53049.pdf", preview: "/certificates/previews/rajshree-rajshree-53049.jpg" },
   { group: "programs", type: "INTERNSHIP", title: "CodeAlpha Certificate", original: "/certificates/originals/certificate-codealpha-rajshree.pdf", preview: "/certificates/previews/certificate-codealpha-rajshree.jpg" },
-  { group: "programs", type: "PROJECT COMPLETION", title: "FocusFlow Certificate of Completion", original: "/certificates/originals/certificate-of-completion-focusflow.pdf", preview: "/certificates/previews/certificate-of-completion-focusflow.jpg" },
+  { group: "programs", type: "PROJECT COMPLETION", title: "FocusFlow · AB Talks 10-Day Capstone Sprint", original: "/certificates/originals/certificate-of-completion-focusflow.pdf", preview: "/certificates/previews/certificate-of-completion-focusflow.jpg" },
   { group: "programs", type: "TRAINING", title: "GUVI × HCL Python Certificate", original: "/certificates/originals/guvihcl-python-23-july-25.pdf", preview: "/certificates/previews/guvihcl-python-23-july-25.jpg" },
   { group: "participation", type: "PARTICIPATION", title: "Agentforce by Tech4Hack", original: "/certificates/originals/agentforce-by-tech4hack.pdf", preview: "/certificates/previews/agentforce-by-tech4hack.jpg" },
   { group: "participation", type: "HACKATHON · PARTICIPATION", title: "GUVI × HCL Mission Upskill India Techfest", original: "/certificates/originals/genai-guvihcl.jpeg", preview: "/certificates/originals/genai-guvihcl.jpeg" },
@@ -138,7 +138,7 @@ const certificates: CertificateItem[] = [
 ];
 
 const certificateGroups: { key: CertificateGroupKey; title: string; items: CertificateItem[] }[] = [
-  { key: "recognition", title: "Awards & recognition", items: certificates.filter((item) => item.group === "recognition") },
+  { key: "recognition", title: "Recognition & challenges", items: certificates.filter((item) => item.group === "recognition") },
   { key: "learning", title: "AI, cloud & learning", items: certificates.filter((item) => item.group === "learning") },
   { key: "programs", title: "Programs & training", items: certificates.filter((item) => item.group === "programs") },
   { key: "participation", title: "Participation & events", items: certificates.filter((item) => item.group === "participation") },
