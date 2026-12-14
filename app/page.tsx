@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 const projects = [
   {
@@ -380,6 +380,10 @@ export default function Home() {
   const { scrollY, scrollYProgress } = useScroll();
   const pageProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 30, restDelta: 0.001 });
   const portraitY = useTransform(scrollY, [0, 850], shouldReduceMotion ? [0, 0] : [0, 115]);
+  const portraitTiltX = useSpring(useMotionValue(0), { stiffness: 130, damping: 18, mass: 0.7 });
+  const portraitTiltY = useSpring(useMotionValue(0), { stiffness: 130, damping: 18, mass: 0.7 });
+  const portraitRotateX = useTransform(portraitTiltX, [-0.5, 0.5], [5, -5]);
+  const portraitRotateY = useTransform(portraitTiltY, [-0.5, 0.5], [-7, 7]);
   const revealProps = shouldReduceMotion
     ? {}
     : {
@@ -417,7 +421,13 @@ export default function Home() {
 
       {/* HERO */}
 
-      <section className="hero" id="home">
+      <section className="hero" id="home" onPointerMove={(event) => {
+        if (shouldReduceMotion || event.pointerType !== "mouse") return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        portraitTiltX.set((event.clientY - bounds.top) / bounds.height - 0.5);
+        portraitTiltY.set((event.clientX - bounds.left) / bounds.width - 0.5);
+      }} onPointerLeave={() => { portraitTiltX.set(0); portraitTiltY.set(0); }}>
+        <motion.h1 className="hero-masthead" initial={shouldReduceMotion ? false : { opacity: 0, y: 70, scaleX: 1.08 }} animate={shouldReduceMotion ? { opacity: 1 } : { opacity: [0.4, 0.72, 0.52], y: 0, scaleX: [1.08, 1, 1.025] }} transition={{ duration: shouldReduceMotion ? 0 : 1.7, delay: shouldReduceMotion ? 0 : 0.22, ease: [0.76, 0, 0.24, 1], repeat: shouldReduceMotion ? 0 : Infinity, repeatType: "mirror", repeatDelay: 0.8 }}>Rajshree</motion.h1>
         <motion.div className="hero-curtain hero-curtain-top" aria-hidden="true" initial={shouldReduceMotion ? { y: "-102%" } : { y: "0%" }} animate={{ y: "-102%" }} transition={{ duration: shouldReduceMotion ? 0 : 1.05, delay: shouldReduceMotion ? 0 : 0.12, ease: [0.76, 0, 0.24, 1] }} />
         <motion.div className="hero-curtain hero-curtain-bottom" aria-hidden="true" initial={shouldReduceMotion ? { y: "102%" } : { y: "0%" }} animate={{ y: "102%" }} transition={{ duration: shouldReduceMotion ? 0 : 1.05, delay: shouldReduceMotion ? 0 : 0.12, ease: [0.76, 0, 0.24, 1] }} />
         <motion.div className="hero-shutter-beam" aria-hidden="true" initial={shouldReduceMotion ? false : { scaleX: 0, opacity: 0 }} animate={shouldReduceMotion ? { scaleX: 0, opacity: 0 } : { scaleX: [0, 1, 0], opacity: [0, 0.9, 0] }} transition={{ duration: 1.15, delay: 0.18, times: [0, 0.42, 1], ease: [0.76, 0, 0.24, 1] }} />
@@ -461,13 +471,13 @@ export default function Home() {
 
         <motion.div
           className="hero-visual"
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 35, rotate: 3 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          transition={{ duration: 1.1, delay: 0.2 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, x: 110, y: 18, rotate: 5, filter: "blur(8px)" }}
+          animate={{ opacity: 1, x: 0, y: 0, rotate: 0, filter: "blur(0px)" }}
+          transition={{ duration: shouldReduceMotion ? 0 : 1.6, delay: shouldReduceMotion ? 0 : 0.28, ease: [0.76, 0, 0.24, 1] }}
         >
           <motion.div className="photo-backdrop" aria-hidden="true" animate={shouldReduceMotion ? undefined : { rotate: [7, 5.5, 7], y: [0, -9, 0] }} transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }} />
 
-          <motion.div className="photo-frame" style={{ y: portraitY }} initial={shouldReduceMotion ? false : { opacity: 0, clipPath: "inset(12% 18% 12% 18%)", rotateY: 12, scale: 1.06 }} animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", rotateY: 0, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 1.25, delay: shouldReduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }} whileHover={shouldReduceMotion ? undefined : { rotate: 0, scale: 1.025, y: -6 }}>
+          <motion.div className="photo-frame" style={{ y: portraitY, rotateX: shouldReduceMotion ? 0 : portraitRotateX, rotateY: shouldReduceMotion ? 0 : portraitRotateY }} initial={shouldReduceMotion ? false : { opacity: 0, clipPath: "inset(28% 22% 28% 22%)", scale: 0.78, rotateY: -18 }} animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", rotateY: 0, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 1.55, delay: shouldReduceMotion ? 0 : 0.5, ease: [0.76, 0, 0.24, 1] }} whileHover={shouldReduceMotion ? undefined : { scale: 1.025, y: -6 }}>
             <Image
               src="/rajshree-portrait.jpg"
               alt="Rajshree"
@@ -584,7 +594,7 @@ export default function Home() {
 
           <p className="projects-intro-note handwritten">
             <span>Each project has a story of its own.</span>
-            <span className="project-scroll-cue">SCROLL TO EXPLORE <b>01 — 03</b><i aria-hidden="true">↘</i></span>
+            <span className="project-scroll-cue">SELECTED WORK <b>01 — 03</b><i aria-hidden="true">↘</i></span>
           </p>
         </motion.div>
 
@@ -593,8 +603,8 @@ export default function Home() {
             <motion.article
               className={`project-showcase project-showcase-${index + 1}`}
               key={project.title}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 115, rotateX: 8, scale: 0.96, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1, filter: "blur(0px)" }}
+              initial={shouldReduceMotion ? false : { opacity: 0, x: index % 2 === 0 ? -95 : 95, rotateY: index % 2 === 0 ? -12 : 12, scale: 0.92, filter: "blur(12px)", clipPath: "inset(8% 5% 8% 5% round 3px)" }}
+              whileInView={{ opacity: 1, x: 0, rotateY: 0, scale: 1, filter: "blur(0px)", clipPath: "inset(0% 0% 0% 0% round 3px)" }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
                 duration: shouldReduceMotion ? 0 : 1.05,
@@ -669,6 +679,7 @@ export default function Home() {
       </section>
 
 
+      <div className="editorial-middle">
       {/* SKILLS */}
 
       <section className="skills-section" id="skills">
@@ -772,6 +783,7 @@ export default function Home() {
           ))}
         </motion.div>
       </section>
+      </div>
 
       {/* CERTIFICATES */}
 
