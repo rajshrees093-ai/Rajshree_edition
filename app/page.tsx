@@ -2,7 +2,6 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 const projects = [
@@ -113,6 +112,7 @@ type CertificateItem = {
   original: string;
   preview: string;
   alternateOriginal?: string;
+  detail?: string;
 };
 
 const certificates: CertificateItem[] = [
@@ -125,7 +125,7 @@ const certificates: CertificateItem[] = [
   { group: "learning", type: "LEARNING", title: "FutureSkills Certificate", original: "/certificates/originals/certificate-futureskill.pdf", preview: "/certificates/previews/certificate-futureskill.jpg" },
   { group: "learning", type: "AI SKILLS", title: "EY and Microsoft AI Skills Passport", original: "/certificates/originals/certificate-ey-and-microsoft.pdf", preview: "/certificates/previews/certificate-ey-and-microsoft.jpg" },
   { group: "learning", type: "AI · IBM SKILLSBUILD", title: "IBM SkillsBuild · 1M1B · AICTE", original: "/certificates/originals/completion-certificate-skillsbuild-1m1b-aicte-ibm.pdf", preview: "/certificates/previews/completion-certificate-skillsbuild-1m1b-aicte-ibm.jpg" },
-  { group: "learning", type: "AI · IBM SKILLS NETWORK", title: "Prompt Engineering for Everyone", original: "/certificates/originals/ibmskillsnetwork-ai0117en-certificate-cognitive-class-applied-ai.pdf", preview: "/certificates/previews/ibmskillsnetwork-ai0117en-certificate-cognitive-class-applied-ai.jpg" },
+  { group: "learning", type: "IBM SKILLS NETWORK · APPLIED AI", title: "IBM Skills Network · Applied AI", detail: "Prompt Engineering for Everyone", original: "/certificates/originals/ibmskillsnetwork-ai0117en-certificate-cognitive-class-applied-ai.pdf", preview: "/certificates/previews/ibmskillsnetwork-ai0117en-certificate-cognitive-class-applied-ai.jpg" },
   { group: "learning", type: "TCS iON · GENERATIVE AI", title: "AI for All · Certificate 52965", original: "/certificates/originals/rajshree-rajshree-52965.pdf", preview: "/certificates/previews/rajshree-rajshree-52965.jpg" },
   { group: "learning", type: "TCS iON · GENERATIVE AI", title: "AI for All · Certificate 53049", original: "/certificates/originals/rajshree-rajshree-53049.pdf", preview: "/certificates/previews/rajshree-rajshree-53049.jpg" },
   { group: "programs", type: "INTERNSHIP", title: "CodeAlpha Certificate", original: "/certificates/originals/certificate-codealpha-rajshree.pdf", preview: "/certificates/previews/certificate-codealpha-rajshree.jpg" },
@@ -376,29 +376,10 @@ function ProjectVisual({ type, reduceMotion }: { type: string; reduceMotion: boo
 }
 
 export default function Home() {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useReducedMotion() ?? false;
   const { scrollY, scrollYProgress } = useScroll();
   const pageProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 30, restDelta: 0.001 });
   const portraitY = useTransform(scrollY, [0, 850], shouldReduceMotion ? [0, 0] : [0, 115]);
-  const projectsRef = useRef<HTMLElement | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 760px)");
-    const update = () => setIsMobile(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-  const { scrollYProgress: projectsProgress } = useScroll({
-    target: projectsRef,
-    offset: ["start start", "end end"],
-  });
-  const projectTrackX = useTransform(
-    projectsProgress,
-    [0.08, 0.92],
-    isMobile || shouldReduceMotion ? ["0%", "0%"] : ["0%", "-66.666%"],
-  );
-
   const revealProps = shouldReduceMotion
     ? {}
     : {
@@ -424,6 +405,7 @@ export default function Home() {
           <a href="#work">Selected Work</a>
           <a href="#skills">Skills</a>
           <a href="#journey">Experience</a>
+          <a href="#education">Education</a>
           <a href="#certificates">Certificates</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -573,7 +555,7 @@ export default function Home() {
               <span className="note-sign handwritten">My starting point</span>
             </motion.article>
 
-            <motion.article className="journey-note college-note" variants={reveal}>
+            <motion.article className="journey-note college-note" id="education" variants={reveal}>
               <span className="note-label">EDUCATION</span>
               <h3>ABES Engineering College</h3>
               <p>Computer Science and Engineering</p>
@@ -585,7 +567,7 @@ export default function Home() {
 
       {/* PROJECT SHOWCASE */}
 
-      <section className="projects-section" id="work" ref={projectsRef}>
+      <section className="projects-section" id="work" >
         <motion.div className="projects-intro" {...revealProps}>
           <div>
             <div className="eyebrow">
@@ -606,7 +588,7 @@ export default function Home() {
           </p>
         </motion.div>
 
-        <motion.div className="projects-showcase" style={{ x: projectTrackX }}>
+        <motion.div className="projects-showcase">
           {projects.map((project, index) => (
             <motion.article
               className={`project-showcase project-showcase-${index + 1}`}

@@ -4348,3 +4348,34 @@ body, .portfolio { background-color: #080c18 !important; color: #f3f5ff; }
 @media (prefers-reduced-motion: reduce) {
   .certificate-card, .certificate-card::before, .certificate-paper img { transition-duration: .01ms !important; }
 }
+
+
+/* FULL-PAGE CELESTIAL MOTION — a continuous atlas behind every chapter */
+.hero, .about-section, .projects-section, .skills-section, .experience-section, .certificates-section, .next-chapter {
+  background-attachment: fixed,scroll,scroll;
+}
+.hero { animation: constellation-drift 34s ease-in-out infinite alternate; }
+.navigation { grid-template-columns: auto minmax(0,1fr) auto; gap: clamp(20px,3vw,48px); padding-inline: clamp(22px,6vw,100px); }
+.navigation nav { justify-content: center; gap: clamp(12px,1.7vw,27px); min-width: 0; }
+.navigation nav a { white-space: nowrap; font-size: 9px; letter-spacing: .13em; transition: color .3s ease,transform .35s ease,letter-spacing .35s ease; }
+.navigation nav a:hover { transform: translateY(-2px); letter-spacing: .18em; }
+@media (max-width: 1100px) {
+  .navigation { grid-template-columns: auto minmax(0,1fr); gap: 24px; }
+  .navigation .nav-contact { display: none; }
+  .navigation nav { justify-content: flex-end; gap: clamp(11px,1.8vw,20px); }
+}
+@media (max-width: 760px) {
+  .navigation { min-height: 68px; height: auto; display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 9px 6% 7px; }
+  .navigation nav { order: 2; flex: 1 0 100%; justify-content: flex-start; gap: 23px; overflow-x: auto; padding: 8px 1px 9px; scrollbar-width: none; }
+  .navigation nav::-webkit-scrollbar { display: none; }
+  .navigation nav a { flex: 0 0 auto; font-size: 9px; }
+  .hero, .about-section, .projects-section, .skills-section, .experience-section, .certificates-section, .next-chapter { background-attachment: scroll,scroll,scroll; }
+  html { scroll-padding-top: 96px; }
+}
+.certificate-detail { margin-top: 7px; color: #b7c4dc; font-size: 12px; line-height: 1.55; }
+.certificate-alternate { transition: color .3s ease,transform .3s ease; }
+.certificate-alternate:hover { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) {
+  .hero { animation: none !important; }
+  .navigation nav a, .certificate-alternate { transition-duration: .01ms !important; }
+}
