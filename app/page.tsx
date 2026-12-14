@@ -104,6 +104,47 @@ const experiences = [
   },
 ];
 
+
+type CertificateGroupKey = "recognition" | "learning" | "programs" | "participation";
+type CertificateItem = {
+  group: CertificateGroupKey;
+  type: string;
+  title: string;
+  original: string;
+  preview: string;
+  alternateOriginal?: string;
+};
+
+const certificates: CertificateItem[] = [
+  { group: "recognition", type: "AWARD · HACKATHON", title: "GDG Internal Hackathon Winner", original: "/certificates/originals/gdg-winner.jpeg", preview: "/certificates/originals/gdg-winner.jpeg" },
+  { group: "recognition", type: "AI CHALLENGE", title: "Gemini Quizoff 2026", original: "/certificates/originals/gemini-quizzoff-2026.pdf", preview: "/certificates/previews/gemini-quizzoff-2026.jpg" },
+  { group: "recognition", type: "RECOGNITION", title: "GDG Leadership Appreciation", original: "/certificates/originals/rajshree-leadership-appreciation.pdf", preview: "/certificates/previews/rajshree-leadership-appreciation.jpg" },
+  { group: "learning", type: "CLOUD · GENERATIVE AI", title: "AWS Academy Generative AI Foundations", original: "/certificates/originals/awsacademy-aiml-certification.pdf", preview: "/certificates/previews/awsacademy-aiml-certification.jpg", alternateOriginal: "/certificates/originals/aws-aiml.jpeg" },
+  { group: "learning", type: "ABTALKS · COMPLETION", title: "60-Day Claude AI Challenge", original: "/certificates/originals/abtalks-claude-challenge-rajshree-abt-cc-9mmhg.pdf", preview: "/certificates/previews/abtalks-claude-challenge-rajshree-abt-cc-9mmhg.jpg" },
+  { group: "learning", type: "COMPLETION", title: "1M1B Final Certificate", original: "/certificates/originals/1m1b-final-certificate.pdf", preview: "/certificates/previews/1m1b-final-certificate.jpg" },
+  { group: "learning", type: "LEARNING", title: "FutureSkills Certificate", original: "/certificates/originals/certificate-futureskill.pdf", preview: "/certificates/previews/certificate-futureskill.jpg" },
+  { group: "learning", type: "AI SKILLS", title: "EY and Microsoft AI Skills Passport", original: "/certificates/originals/certificate-ey-and-microsoft.pdf", preview: "/certificates/previews/certificate-ey-and-microsoft.jpg" },
+  { group: "learning", type: "AI · IBM SKILLSBUILD", title: "IBM SkillsBuild · 1M1B · AICTE", original: "/certificates/originals/completion-certificate-skillsbuild-1m1b-aicte-ibm.pdf", preview: "/certificates/previews/completion-certificate-skillsbuild-1m1b-aicte-ibm.jpg" },
+  { group: "learning", type: "AI · IBM SKILLS NETWORK", title: "Prompt Engineering for Everyone", original: "/certificates/originals/ibmskillsnetwork-ai0117en-certificate-cognitive-class-applied-ai.pdf", preview: "/certificates/previews/ibmskillsnetwork-ai0117en-certificate-cognitive-class-applied-ai.jpg" },
+  { group: "learning", type: "TCS iON · GENERATIVE AI", title: "AI for All · Certificate 52965", original: "/certificates/originals/rajshree-rajshree-52965.pdf", preview: "/certificates/previews/rajshree-rajshree-52965.jpg" },
+  { group: "learning", type: "TCS iON · GENERATIVE AI", title: "AI for All · Certificate 53049", original: "/certificates/originals/rajshree-rajshree-53049.pdf", preview: "/certificates/previews/rajshree-rajshree-53049.jpg" },
+  { group: "programs", type: "INTERNSHIP", title: "CodeAlpha Certificate", original: "/certificates/originals/certificate-codealpha-rajshree.pdf", preview: "/certificates/previews/certificate-codealpha-rajshree.jpg" },
+  { group: "programs", type: "PROJECT COMPLETION", title: "FocusFlow Certificate of Completion", original: "/certificates/originals/certificate-of-completion-focusflow.pdf", preview: "/certificates/previews/certificate-of-completion-focusflow.jpg" },
+  { group: "programs", type: "TRAINING", title: "GUVI × HCL Python Certificate", original: "/certificates/originals/guvihcl-python-23-july-25.pdf", preview: "/certificates/previews/guvihcl-python-23-july-25.jpg" },
+  { group: "participation", type: "PARTICIPATION", title: "Agentforce by Tech4Hack", original: "/certificates/originals/agentforce-by-tech4hack.pdf", preview: "/certificates/previews/agentforce-by-tech4hack.jpg" },
+  { group: "participation", type: "HACKATHON · PARTICIPATION", title: "GUVI × HCL Mission Upskill India Techfest", original: "/certificates/originals/genai-guvihcl.jpeg", preview: "/certificates/originals/genai-guvihcl.jpeg" },
+  { group: "participation", type: "PARTICIPATION", title: "GDG MTG 2.0", original: "/certificates/originals/mtg-2-0.png", preview: "/certificates/originals/mtg-2-0.png" },
+  { group: "participation", type: "WORKSHOP · PARTICIPATION", title: "NxtWave Generative AI Workshop", original: "/certificates/originals/nxt-wave-participation.jpeg", preview: "/certificates/originals/nxt-wave-participation.jpeg" },
+];
+
+const certificateGroups: { key: CertificateGroupKey; title: string; items: CertificateItem[] }[] = [
+  { key: "recognition", title: "Awards & recognition", items: certificates.filter((item) => item.group === "recognition") },
+  { key: "learning", title: "AI, cloud & learning", items: certificates.filter((item) => item.group === "learning") },
+  { key: "programs", title: "Programs & training", items: certificates.filter((item) => item.group === "programs") },
+  { key: "participation", title: "Participation & events", items: certificates.filter((item) => item.group === "participation") },
+];
+
+
 const reveal = {
   hidden: {
     opacity: 0,
@@ -378,10 +419,11 @@ export default function Home() {
         </a>
 
         <nav>
+          <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#work">Selected Work</a>
           <a href="#skills">Skills</a>
-          <a href="#journey">Journey</a>
+          <a href="#journey">Experience</a>
           <a href="#certificates">Certificates</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -532,13 +574,10 @@ export default function Home() {
             </motion.article>
 
             <motion.article className="journey-note college-note" variants={reveal}>
-              <span className="note-label">WHERE I AM GROWING</span>
-              <h3>ABESEC</h3>
-              <p>
-                Computer Science and Engineering, learning and building
-                along the way.
-              </p>
-              <span className="note-sign handwritten">The current chapter</span>
+              <span className="note-label">EDUCATION</span>
+              <h3>ABES Engineering College</h3>
+              <p>Computer Science and Engineering</p>
+              <span className="note-sign handwritten">Current studies</span>
             </motion.article>
           </motion.div>
         </motion.div>
@@ -759,83 +798,74 @@ export default function Home() {
           <div>
             <div className="eyebrow">
               <span />
-              Learning, recognised
+              Certificates & recognitions
             </div>
             <h2>
-              Little proofs
+              Credentials
               <br />
-              <em>of progress.</em>
+              <em>and milestones.</em>
             </h2>
           </div>
           <p>
-            A collection of learning milestones, challenges and experiences
-            that have been part of my journey so far.
+            Original certificates, training records, and recognitions. Select a scan to open its full source file.
           </p>
         </motion.div>
 
-        <motion.div
-          className="certificates-grid"
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.12 }}
-        >
-          {[
-            {
-              type: "CLOUD LEARNING",
-              title: "Google Cloud",
-              detail: "Hands-on labs & skill badges",
-              mark: "G",
-              tone: "cloud",
-            },
-            {
-              type: "HACKATHON",
-              title: "GUVI × HCL",
-              detail: "48-hour hackathon · Text-to-Image Story Generator",
-              mark: "GH",
-              tone: "hackathon",
-            },
-            {
-              type: "INTERNSHIP",
-              title: "CodeAlpha",
-              detail: "Python development internship",
-              mark: "CA",
-              tone: "internship",
-            },
-            {
-              type: "AI CHALLENGE",
-              title: "ABTalks Claude Challenge",
-              detail: "Challenge completion · 60/60",
-              mark: "AI",
-              tone: "challenge",
-            },
-          ].map((item) => (
-            <motion.article
-              className={`certificate-card certificate-${item.tone}`}
-              key={item.title}
-              variants={reveal}
-              whileHover={shouldReduceMotion ? {} : { y: -8, rotate: -0.6 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-            >
-              <div className="certificate-paper">
-                <div className="certificate-topline">
-                  <span>{item.type}</span>
-                  <span className="certificate-seal">✳</span>
-                </div>
-                <div className="certificate-mark">{item.mark}</div>
-                <div className="certificate-copy">
-                  <span className="certificate-kicker">A LEARNING MILESTONE</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.detail}</p>
-                </div>
-                <div className="certificate-bottomline">
-                  <span>RAJSHREE</span>
-                  <span className="certificate-flourish">〰</span>
-                </div>
-              </div>
-            </motion.article>
+        <div className="certificate-groups">
+          {certificateGroups.map((group, groupIndex) => (
+            <section className="certificate-group" key={group.key}>
+              <motion.div className="certificate-group-heading" {...revealProps}>
+                <span className="certificate-group-index">0{groupIndex + 1}</span>
+                <h3>{group.title}</h3>
+                <span className="certificate-group-count">{String(group.items.length).padStart(2, "0")} RECORDS</span>
+              </motion.div>
+              <motion.div
+                className="certificates-grid"
+                variants={stagger}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.12 }}
+              >
+                {group.items.map((item) => (
+                  <motion.article
+                    className="certificate-card"
+                    key={item.title}
+                    variants={reveal}
+                    whileHover={shouldReduceMotion ? {} : { y: -7, scale: 1.012 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <a
+                      className="certificate-preview-link"
+                      href={item.original}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open original ${item.title}`}
+                    >
+                      <div className="certificate-paper">
+                        <Image
+                          src={item.preview}
+                          alt={`${item.title} original certificate preview`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                        />
+                        <span className="certificate-view-cue">OPEN ORIGINAL <span>↗</span></span>
+                      </div>
+                    </a>
+                    <div className="certificate-copy">
+                      <span className="certificate-kicker">{item.type}</span>
+                      <h4>{item.title}</h4>
+                      {item.alternateOriginal && (
+                        <a className="certificate-alternate" href={item.alternateOriginal} target="_blank" rel="noreferrer">
+                          Also available as JPEG ↗
+                        </a>
+                      )}
+                    </div>
+                  </motion.article>
+                ))}
+              </motion.div>
+            </section>
           ))}
-        </motion.div>
+        </div>
       </section>
 
       {/* CONTACT */}
