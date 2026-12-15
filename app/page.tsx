@@ -489,6 +489,18 @@ export default function Home() {
 
           </motion.div>
         </motion.div>
+
+        <motion.aside className="hero-side-note" {...revealProps}>
+          <div className="hero-note-item">
+            <span>STUDYING</span>
+            <strong>Computer Science &amp; Engineering</strong>
+            <p>ABES Engineering College</p>
+          </div>
+          <div className="hero-note-item">
+            <span>BASED IN</span>
+            <strong>Patna, Bihar</strong>
+          </div>
+        </motion.aside>
       </section>
 
       {/* PROJECT SHOWCASE */}
@@ -891,14 +903,16 @@ export default function Home() {
               I&apos;d love to hear from you.
             </p>
 
-            <a
-              className="contact-email"
-              href="mailto:rajshree2107004@gmail.com"
-            >
-              rajshree2107004@gmail.com ↗
-            </a>
           </motion.div>
         </div>
+        <motion.aside className="contact-aside" {...revealProps}>
+          <div className="eyebrow"><span />LET&apos;S CONNECT</div>
+          <a className="contact-email" href="mailto:rajshree2107004@gmail.com">
+            rajshree2107004@gmail.com <span>↗</span>
+          </a>
+          <p>Computer Science &amp; Engineering<br />ABES Engineering College</p>
+          <p>Patna, Bihar</p>
+        </motion.aside>
       </motion.section>
     </main>
   );
