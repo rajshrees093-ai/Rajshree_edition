@@ -404,19 +404,11 @@ export default function Home() {
         </a>
 
         <nav>
-          <a href="#home">Home</a>
           <a href="#about">About</a>
           <a href="#work">Selected Work</a>
-          <a href="#skills">Skills</a>
-          <a href="#journey">Experience</a>
-          <a href="#education">Education</a>
-          <a href="#certificates">Certificates</a>
-          <a href="#contact">Contact</a>
         </nav>
 
-        <a className="nav-contact" href="mailto:rajshree2107004@gmail.com">
-          Let&apos;s connect ↗
-        </a>
+        <span className="nav-edition">AI · SOFTWARE · CREATIVE</span>
       </header>
 
       {/* HERO */}
@@ -912,6 +904,13 @@ export default function Home() {
           </a>
           <p>Computer Science &amp; Engineering<br />ABES Engineering College</p>
           <p>Patna, Bihar</p>
+          <Image
+            src="/rajshree-sticker.png"
+            alt="Rajshree"
+            width={150}
+            height={190}
+            className="contact-sticker"
+          />
         </motion.aside>
       </motion.section>
     </main>
