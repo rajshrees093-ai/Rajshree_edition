@@ -2,6 +2,7 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 const projects = [
@@ -377,6 +378,14 @@ function ProjectVisual({ type, reduceMotion }: { type: string; reduceMotion: boo
 
 export default function Home() {
   const shouldReduceMotion = useReducedMotion() ?? false;
+  const [compactNav, setCompactNav] = useState(false);
+  useEffect(() => {
+    const breakpoint = window.matchMedia("(max-width: 1199px)");
+    const update = () => setCompactNav(breakpoint.matches);
+    update();
+    breakpoint.addEventListener("change", update);
+    return () => breakpoint.removeEventListener("change", update);
+  }, []);
   const { scrollY, scrollYProgress } = useScroll();
   const pageProgress = useSpring(scrollYProgress, { stiffness: 110, damping: 30, restDelta: 0.001 });
   const portraitY = useTransform(scrollY, [0, 850], shouldReduceMotion ? [0, 0] : [0, 115]);
@@ -394,21 +403,48 @@ export default function Home() {
       };
 
   return (
-    <main className="portfolio">
+    <main className="portfolio" style={!compactNav ? { overflow: "visible" } : undefined}>
       <motion.div className="film-progress" style={{ scaleX: pageProgress }} aria-hidden="true" />
       {/* NAVIGATION */}
 
-      <header className="navigation">
+      <header
+        className="navigation"
+        style={!compactNav ? {
+          position: "fixed",
+          top: "50%",
+          left: 22,
+          right: "auto",
+          transform: "translateY(-50%)",
+          width: 112,
+          height: "auto",
+          minHeight: 246,
+          margin: 0,
+          padding: "20px 10px",
+          flexDirection: "column",
+          justifyContent: "flex-start",
+          gap: 16,
+          borderRadius: 34,
+        } : undefined}
+      >
         <a href="#home" className="monogram" aria-label="Rajshree home">
           R<span>.</span>
         </a>
 
-        <nav>
-          <a href="#about">About</a>
-          <a href="#work">Selected Work</a>
+        <nav style={!compactNav ? {
+          width: "100%",
+          maxWidth: "none",
+          margin: "auto 0",
+          flex: "1 1 auto",
+          flexDirection: "column",
+          alignItems: "stretch",
+          gap: 7,
+          overflow: "visible",
+        } : undefined}>
+          <a href="#about" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "12px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>About</a>
+          <a href="#work" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "12px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>Selected Work</a>
         </nav>
 
-        <span className="nav-edition">AI · SOFTWARE · CREATIVE</span>
+        <span className="nav-edition" style={!compactNav ? { display: "block", margin: 0, fontSize: 6, lineHeight: 1.6, textAlign: "center", whiteSpace: "normal" } : undefined}>AI · SOFTWARE · CREATIVE</span>
       </header>
 
       {/* HERO */}
@@ -422,12 +458,23 @@ export default function Home() {
         <motion.h1
           className="hero-masthead"
           aria-label="Rajshree"
+          style={{
+            left: 0,
+            right: 0,
+            width: "100%",
+            maxWidth: "100%",
+            top: "12%",
+            fontSize: "clamp(38px, min(14vw, calc((100vw - 64px) / 5.2)), 150px)",
+            lineHeight: 0.9,
+            letterSpacing: "-0.075em",
+            textAlign: "center",
+            whiteSpace: "nowrap",
+          }}
           initial={shouldReduceMotion ? false : {
             opacity: 0,
             y: 54,
             scale: 0.94,
             filter: "blur(18px)",
-            clipPath: "inset(0 100% 0 0)",
             letterSpacing: "0.12em",
           }}
           animate={{
@@ -435,7 +482,6 @@ export default function Home() {
             y: 0,
             scale: 1,
             filter: "blur(0px)",
-            clipPath: "inset(0 0% 0 0)",
             letterSpacing: "-0.075em",
           }}
           transition={{
