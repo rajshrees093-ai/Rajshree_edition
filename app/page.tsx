@@ -417,7 +417,7 @@ export default function Home() {
           transform: "translateY(-50%)",
           width: 112,
           height: "auto",
-          minHeight: 246,
+          minHeight: 338,
           margin: 0,
           padding: "20px 10px",
           flexDirection: "column",
@@ -440,8 +440,10 @@ export default function Home() {
           gap: 7,
           overflow: "visible",
         } : undefined}>
-          <a href="#about" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "12px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>About</a>
-          <a href="#work" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "12px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>Selected Work</a>
+          <a href="#about" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "10px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>About</a>
+          <a href="#work" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "10px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>Selected Work</a>
+          <a href="#certificates" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "10px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>Certifications</a>
+          <a href="#footer" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "10px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>Footer</a>
         </nav>
 
         <span className="nav-edition" style={!compactNav ? { display: "block", margin: 0, fontSize: 6, lineHeight: 1.6, textAlign: "center", whiteSpace: "normal" } : undefined}>AI · SOFTWARE · CREATIVE</span>
@@ -985,6 +987,9 @@ export default function Home() {
           />
         </motion.aside>
       </motion.section>
-    </main>
+      <footer className="site-footer" id="footer">
+        <span>RAJSHREE SINHA</span>
+        <a href="#home">BACK TO TOP ↑</a>
+      </footer>    </main>
   );
 }
