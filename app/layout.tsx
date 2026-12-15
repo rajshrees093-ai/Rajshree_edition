@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rajshree | The Creative Edition",
+  title: "Rajshree Sinha | AI, Software & Creative Projects",
   description:
-    "A personal portfolio documenting Rajshree's journey through technology, creativity, projects and experiences.",
+    "Explore Rajshree Sinha's projects, skills, experience, education and certificates across AI, machine learning and software development.",
 };
 
 export default function RootLayout({

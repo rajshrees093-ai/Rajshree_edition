@@ -479,98 +479,14 @@ export default function Home() {
 
           <motion.div className="photo-frame" style={{ y: portraitY, rotateX: shouldReduceMotion ? 0 : portraitRotateX, rotateY: shouldReduceMotion ? 0 : portraitRotateY }} initial={shouldReduceMotion ? false : { opacity: 0, clipPath: "inset(28% 22% 28% 22%)", scale: 0.78, rotateY: -18 }} animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", rotateY: 0, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 1.55, delay: shouldReduceMotion ? 0 : 0.5, ease: [0.76, 0, 0.24, 1] }} whileHover={shouldReduceMotion ? undefined : { scale: 1.025, y: -6 }}>
             <Image
-              src="/rajshree-portrait.jpg"
-              alt="Rajshree"
-              width={900}
-              height={1400}
+              src="/rajshree-sticker.png"
+              alt="Rajshree, shown as a transparent portrait sticker"
+              width={512}
+              height={512}
               priority
               className="portrait"
             />
 
-            <div className="photo-caption">
-              <span>RAJSHREE</span>
-              <span>Computer Science & Engineering</span>
-            </div>
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* ABOUT */}
-
-      <section className="about-section" id="about">
-        <motion.div className="about-heading" {...revealProps}>
-          <div className="eyebrow">
-            <span />
-            A little about me
-          </div>
-
-          <h2>
-            A little
-            <br />
-            about <em>me.</em>
-          </h2>
-
-          <p className="about-handwritten handwritten">
-            More than just a developer...
-          </p>
-
-          <blockquote>
-            &quot;I love the process of turning curiosity into something
-            real.&quot;
-          </blockquote>
-
-          <div className="about-signature">
-            <span className="signature-mark">✳</span>
-            <div>
-              <span>ALWAYS EXPLORING</span>
-              <p>Learning something new every day</p>
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="about-content"
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-        >
-          <motion.p variants={reveal}>
-            Hello! I&apos;m Rajshree, a Computer Science and Engineering
-            student at ABES Engineering College. My journey has been
-            shaped by curiosity, new experiences and a constant desire
-            to learn.
-          </motion.p>
-
-          <motion.p variants={reveal}>
-            I&apos;m particularly interested in Artificial Intelligence,
-            Machine Learning and software development. I enjoy exploring
-            new ideas, building projects and understanding how technology
-            can solve real-world problems.
-          </motion.p>
-
-          <motion.p variants={reveal}>
-            Beyond coding, I enjoy being part of communities,
-            collaborating with people, taking up responsibilities and
-            exploring the creative side of life.
-          </motion.p>
-
-          <motion.div className="journey-notes" variants={stagger}>
-            <motion.article className="journey-note patna-note" variants={reveal}>
-              <span className="note-label">WHERE IT BEGAN</span>
-              <h3>Patna, Bihar</h3>
-              <p>
-                The roots of my journey and the beginning of many stories.
-              </p>
-              <span className="note-sign handwritten">My starting point</span>
-            </motion.article>
-
-            <motion.article className="journey-note college-note" id="education" variants={reveal}>
-              <span className="note-label">EDUCATION</span>
-              <h3>ABES Engineering College</h3>
-              <p>Computer Science and Engineering</p>
-              <span className="note-sign handwritten">Current studies</span>
-            </motion.article>
           </motion.div>
         </motion.div>
       </section>
@@ -678,6 +594,86 @@ export default function Home() {
         </motion.div>
       </section>
 
+
+      {/* ABOUT */}
+
+      <section className="about-section" id="about">
+        <motion.div className="about-heading" {...revealProps}>
+          <div className="eyebrow">
+            <span />
+            A little about me
+          </div>
+
+          <h2>
+            A little
+            <br />
+            about <em>me.</em>
+          </h2>
+
+          <p className="about-handwritten handwritten">
+            More than just a developer...
+          </p>
+
+          <blockquote>
+            &quot;I love the process of turning curiosity into something
+            real.&quot;
+          </blockquote>
+
+          <div className="about-signature">
+            <span className="signature-mark">✳</span>
+            <div>
+              <span>ALWAYS EXPLORING</span>
+              <p>Learning something new every day</p>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="about-content"
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+        >
+          <motion.p variants={reveal}>
+            Hello! I&apos;m Rajshree, a Computer Science and Engineering
+            student at ABES Engineering College. My journey has been
+            shaped by curiosity, new experiences and a constant desire
+            to learn.
+          </motion.p>
+
+          <motion.p variants={reveal}>
+            I&apos;m particularly interested in Artificial Intelligence,
+            Machine Learning and software development. I enjoy exploring
+            new ideas, building projects and understanding how technology
+            can solve real-world problems.
+          </motion.p>
+
+          <motion.p variants={reveal}>
+            Beyond coding, I enjoy being part of communities,
+            collaborating with people, taking up responsibilities and
+            exploring the creative side of life.
+          </motion.p>
+
+          <motion.div className="journey-notes" variants={stagger}>
+            <motion.article className="journey-note patna-note" variants={reveal}>
+              <span className="note-label">WHERE IT BEGAN</span>
+              <h3>Patna, Bihar</h3>
+              <p>
+                The roots of my journey and the beginning of many stories.
+              </p>
+              <span className="note-sign handwritten">My starting point</span>
+            </motion.article>
+
+            <motion.article className="journey-note college-note" id="education" variants={reveal}>
+              <span className="note-label">EDUCATION</span>
+              <h3>ABES Engineering College</h3>
+              <p>Computer Science and Engineering</p>
+              <span className="note-sign handwritten">Current studies</span>
+            </motion.article>
+          </motion.div>
+        </motion.div>
+      </section>
 
       <div className="editorial-middle">
       {/* SKILLS */}
