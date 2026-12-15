@@ -419,7 +419,33 @@ export default function Home() {
         portraitTiltX.set((event.clientY - bounds.top) / bounds.height - 0.5);
         portraitTiltY.set((event.clientX - bounds.left) / bounds.width - 0.5);
       }} onPointerLeave={() => { portraitTiltX.set(0); portraitTiltY.set(0); }}>
-        <motion.h1 className="hero-masthead" initial={shouldReduceMotion ? false : { opacity: 0, y: 70, scaleX: 1.08 }} animate={shouldReduceMotion ? { opacity: 1 } : { opacity: [0.4, 0.72, 0.52], y: 0, scaleX: [1.08, 1, 1.025] }} transition={{ duration: shouldReduceMotion ? 0 : 1.7, delay: shouldReduceMotion ? 0 : 0.22, ease: [0.76, 0, 0.24, 1], repeat: shouldReduceMotion ? 0 : Infinity, repeatType: "mirror", repeatDelay: 0.8 }}>Rajshree</motion.h1>
+        <motion.h1
+          className="hero-masthead"
+          aria-label="Rajshree"
+          initial={shouldReduceMotion ? false : {
+            opacity: 0,
+            y: 54,
+            scale: 0.94,
+            filter: "blur(18px)",
+            clipPath: "inset(0 100% 0 0)",
+            letterSpacing: "0.12em",
+          }}
+          animate={{
+            opacity: 0.5,
+            y: 0,
+            scale: 1,
+            filter: "blur(0px)",
+            clipPath: "inset(0 0% 0 0)",
+            letterSpacing: "-0.075em",
+          }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 2.1,
+            delay: shouldReduceMotion ? 0 : 0.24,
+            ease: [0.76, 0, 0.24, 1],
+          }}
+        >
+          Rajshree
+        </motion.h1>
         <motion.div className="hero-curtain hero-curtain-top" aria-hidden="true" initial={shouldReduceMotion ? { y: "-102%" } : { y: "0%" }} animate={{ y: "-102%" }} transition={{ duration: shouldReduceMotion ? 0 : 1.05, delay: shouldReduceMotion ? 0 : 0.12, ease: [0.76, 0, 0.24, 1] }} />
         <motion.div className="hero-curtain hero-curtain-bottom" aria-hidden="true" initial={shouldReduceMotion ? { y: "102%" } : { y: "0%" }} animate={{ y: "102%" }} transition={{ duration: shouldReduceMotion ? 0 : 1.05, delay: shouldReduceMotion ? 0 : 0.12, ease: [0.76, 0, 0.24, 1] }} />
         <motion.div className="hero-shutter-beam" aria-hidden="true" initial={shouldReduceMotion ? false : { scaleX: 0, opacity: 0 }} animate={shouldReduceMotion ? { scaleX: 0, opacity: 0 } : { scaleX: [0, 1, 0], opacity: [0, 0.9, 0] }} transition={{ duration: 1.15, delay: 0.18, times: [0, 0.42, 1], ease: [0.76, 0, 0.24, 1] }} />
@@ -471,7 +497,7 @@ export default function Home() {
 
           <motion.div className="photo-frame" style={{ y: portraitY, rotateX: shouldReduceMotion ? 0 : portraitRotateX, rotateY: shouldReduceMotion ? 0 : portraitRotateY }} initial={shouldReduceMotion ? false : { opacity: 0, clipPath: "inset(28% 22% 28% 22%)", scale: 0.78, rotateY: -18 }} animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)", rotateY: 0, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 1.55, delay: shouldReduceMotion ? 0 : 0.5, ease: [0.76, 0, 0.24, 1] }} whileHover={shouldReduceMotion ? undefined : { scale: 1.025, y: -6 }}>
             <Image
-              src="/rajshree-sticker.png"
+              src="/rajshree-current.webp"
               alt="Rajshree, shown as a transparent portrait sticker"
               width={512}
               height={512}
@@ -905,7 +931,7 @@ export default function Home() {
           <p>Computer Science &amp; Engineering<br />ABES Engineering College</p>
           <p>Patna, Bihar</p>
           <Image
-            src="/rajshree-sticker.png"
+            src="/rajshree-current.webp"
             alt="Rajshree"
             width={150}
             height={190}
