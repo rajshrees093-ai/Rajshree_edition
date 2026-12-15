@@ -417,7 +417,7 @@ export default function Home() {
           transform: "translateY(-50%)",
           width: 112,
           height: "auto",
-          minHeight: 338,
+          minHeight: 298,
           margin: 0,
           padding: "20px 10px",
           flexDirection: "column",
@@ -443,7 +443,6 @@ export default function Home() {
           <a href="#about" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "10px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>About</a>
           <a href="#work" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "10px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>Selected Work</a>
           <a href="#certificates" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "10px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>Certifications</a>
-          <a href="#footer" style={!compactNav ? { justifyContent: "center", textAlign: "center", whiteSpace: "normal", padding: "10px 5px", fontSize: 8, lineHeight: 1.5 } : undefined}>Footer</a>
         </nav>
 
         <span className="nav-edition" style={!compactNav ? { display: "block", margin: 0, fontSize: 6, lineHeight: 1.6, textAlign: "center", whiteSpace: "normal" } : undefined}>AI · SOFTWARE · CREATIVE</span>
