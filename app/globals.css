@@ -4611,3 +4611,26 @@ body, .portfolio { background-color: #080c18 !important; color: #f3f5ff; }
   .hero-visual { display: grid !important; place-items: center !important; }
   .photo-frame { position: relative !important; inset: auto !important; width: 100% !important; height: 100% !important; }
 }
+
+/* Final hero placement: center the moving portrait on the viewport, not the right rail */
+@media (min-width: 761px) {
+  .hero-visual { left: 0 !important; right: 0 !important; width: 100% !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+  .photo-frame { position: relative !important; left: auto !important; right: auto !important; inset: auto !important; margin: 0 !important; flex: 0 0 auto; }
+  .photo-backdrop { position: absolute !important; left: 50% !important; right: auto !important; transform: translateX(-50%); }
+  .hero-copy { width: min(27%,390px) !important; }
+}
+
+/* The experience title was sticky in the paired panel, letting cards slide beneath it. */
+.editorial-middle .experience-heading {
+  position: static !important;
+  top: auto !important;
+  align-self: start;
+  z-index: auto !important;
+}
+.editorial-middle .experience-heading h2 { line-height: 1.08 !important; }
+.editorial-middle .experience-intro { position: static !important; margin-bottom: 0 !important; }
+.editorial-middle .experience-list { padding-left: 0 !important; }
+.editorial-middle .experience-list::before { display: none !important; }
+/* Hard spacing guard for the long three-line Experience heading and its intro */
+.editorial-middle .experience-list { margin-top: 128px !important; }
+@media (max-width: 760px) { .editorial-middle .experience-list { margin-top: 28px !important; } }
